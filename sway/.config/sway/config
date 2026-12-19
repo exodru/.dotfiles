@@ -1,38 +1,34 @@
 ### Variables
 set $mod Mod4
 set $term kitty
-# set $menu wofi --show drun
 set $menu XDG_DATA_DIRS=/var/lib/flatpak/exports/share:$HOME/.local/share/flatpak/exports/share:/usr/local/share:/usr/share wofi --show drun
 
+# Monochrome Palette
+set $bg_dark    #0E0E0F
+set $bg_soft    #161618
+set $selection  #27272A
+set $muted      #52525B
+set $fg_main    #A1A1AA
+set $fg_bright  #E4E4E7
 
-
-# Xcode Monochrome Palette
-set $bg_dark    #101112
-set $bg_soft    #161718
-set $selection  #434c5e
-set $muted      #4c566a
-set $fg_main    #d8dee9
-set $fg_bright  #eceff4
-
-# Xcode Nuance Accents
-set $xc_cyan    #6BDFFF
-set $xc_purple  #D5B4E2
-set $xc_blue    #78C2B3
-set $xc_red     #FF8170
+# Neon Accents (alerts & minimal highlights only)
+set $neon_green #33FF66
+set $neon_amber #FACC15
+set $neon_red   #FF3366
 
 # Typography
 font pango:JetBrainsMono Nerd Font 10
 
 ### Output & Input
 # output * bg $bg_dark solid_color
-exec_always swaybg -i ~/Pictures/walls/dragonmancer-vayne.jpg &
+output * bg ~/Pictures/walls/ratm2.jpg fill
 
-# Secondary monitor (Left)
+# Secondary monitor (Right)
 output HDMI-A-1 {
     pos 1920 0
 }
 
-# Primary monitor (Right)
+# Primary monitor (Left)
 output eDP-1 {
     pos 0 0
 }
@@ -55,17 +51,16 @@ input "type:touchpad" {
 ### Window Style & Colors
 default_border pixel 1
 default_floating_border normal
-smart_borders off
-smart_gaps off
+smart_borders on
+smart_gaps on
 gaps inner 4
 gaps outer 4
 
 # class                 border      backgr.     text        indicator   child_border
-# client.focused          $xc_cyan    $bg_dark    $fg_bright  $xc_cyan    $xc_cyan // cyan border accents
-client.focused          $xc_purple  $bg_dark    $fg_bright  $xc_purple  $xc_purple
-client.focused_inactive $bg_dark    $bg_dark    $muted      $bg_dark    $bg_dark
+client.focused          $fg_main    $bg_dark    $fg_bright  $neon_green $fg_main
+client.focused_inactive $selection  $bg_dark    $muted      $selection  $selection
 client.unfocused        $bg_dark    $bg_dark    $muted      $bg_dark    $bg_dark
-client.urgent           $xc_red     $xc_red     $bg_dark    $xc_red     $xc_red
+client.urgent           $neon_red   $neon_red   $bg_dark    $neon_red   $neon_red
 
 ### Keybindings
 bindsym $mod+Return exec $term
@@ -118,20 +113,18 @@ bindsym $mod+Shift+space floating toggle
 bindsym $mod+space focus mode_toggle
 
 ### Utilities
-# tells systemd how to display windows and handle screen sharing
-exec dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=sway
-# tells systemd how to display windows and handle screen sharing
-exec dbus-update-activation-environment --systemd XDG_DATA_DIRS=/var/lib/flatpak/exports/share:$HOME/.local/share/flatpak/exports/share:/usr/local/share:/usr/share
+exec dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=sway XDG_DATA_DIRS=/var/lib/flatpak/exports/share:$HOME/.local/share/flatpak/exports/share:/usr/local/share:/usr/share
 bindsym --locked XF86AudioMute exec wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
+bindsym --locked XF86AudioMicMute exec wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle
 bindsym --locked XF86AudioLowerVolume exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-
 bindsym --locked XF86AudioRaiseVolume exec wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+
 bindsym --locked XF86MonBrightnessDown exec brightnessctl set 10%-
 bindsym --locked XF86MonBrightnessUp exec brightnessctl set 10%+
 
 bindsym Print exec grim -g "$(slurp)" - | wl-copy
-bindsym Shift+Print exec grim -g "$(slurp)" ~/Pictures/$(date +%Y-%m-%d_%H-%m-%s).png
+bindsym Shift+Print exec grim -g "$(slurp)" ~/Pictures/$(date +%Y-%m-%d_%H-%M-%S).png
 bindsym --locked $mod+Shift+s exec systemctl suspend
-bindsym $mod+Ctrl+l exec swaylock -f -c $bg_dark
+bindsym $mod+Ctrl+l exec swaylock -f -c 0E0E0F
 bindsym $mod+m input "type:touchpad" events toggle enabled disabled
 
 ### Bar
@@ -145,23 +138,23 @@ bar {
         separator          $bg_soft
         
         # Workspace Colors      Border      BG          Text
-        focused_workspace       $bg_dark    $bg_dark    $xc_cyan
-        active_workspace        $bg_dark    $bg_dark    $fg_bright
+        focused_workspace       $bg_dark    $bg_dark    $fg_bright
+        active_workspace        $bg_dark    $bg_dark    $fg_main
         inactive_workspace      $bg_dark    $bg_dark    $muted
-        urgent_workspace        $bg_dark    $bg_dark    $xc_red
+        urgent_workspace        $bg_dark    $bg_dark    $neon_red
     }
 }
 
 ### Autostart
 exec mako
-# exec /usr/libexec/lxqt-policykit-agent
+exec /usr/libexec/lxqt-policykit-agent
 exec_always nm-applet --indicator
 exec sway-audio-idle-inhibit
 
 exec swayidle -w \
-    timeout 300 'swaylock -f -c 101112' \
+    timeout 300 'swaylock -f -c 0E0E0F' \
     timeout 600 'swaymsg "output * dpms off"' \
     resume 'swaymsg "output * dpms on"' \
-    before-sleep 'swaylock -f -c 101112'
+    before-sleep 'swaylock -f -c 0E0E0F'
 
 # include /etc/sway/config.d/*

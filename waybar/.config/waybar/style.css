@@ -8,31 +8,36 @@
 }
 
 window#waybar {
-  background-color: #101011;
-  color: #9da5b4;
+  background-color: #0b0b0c;
+  color: #a1a1aa;
 }
 
 /* Subtle, borderless workspaces */
 #workspaces button {
   padding: 0 8px;
-  color: #4b5263;
+  color: #52525b;
   background: transparent;
-  transition: color 0.2s ease;
+  border-bottom: 2px solid transparent;
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease;
 }
 
 #workspaces button:hover {
-  color: #abb2bf;
+  color: #d4d4d8;
   background: transparent;
 }
 
 #workspaces button.focused,
 #workspaces button.active {
-  color: #ffffff;
+  color: #e4e4e7;
+  border-bottom: 2px solid #e4e4e7;
   background: transparent;
 }
 
 #workspaces button.urgent {
-  color: #ff615c;
+  color: #ff3366;
+  border-bottom: 2px solid #ff3366;
 }
 
 /* Universal module spacing */
@@ -47,31 +52,35 @@ window#waybar {
 #language,
 #tray {
   padding: 0 8px;
-  color: #abb2bf;
+  color: #a1a1aa;
 }
 
 /* Clock stands out clean and neutral */
 #clock {
-  color: #ffffff;
+  color: #e4e4e7;
   font-weight: 500;
 }
 
 /* Language indicator stays subtle */
 #language {
-  color: #abb2bf;
+  color: #71717a;
 }
 
-/* State-based color accents only when relevant */
+/* Neon accents reserved strictly for alerts and states */
 #battery.warning {
-  color: #f4c750;
+  color: #facc15;
 }
 
 #battery.critical {
-  color: #ff615c;
+  color: #ff3366;
+}
+
+#battery.charging {
+  color: #33ff66;
 }
 
 #pulseaudio.muted {
-  color: #4b5263;
+  color: #52525b;
 }
 
 #tray {

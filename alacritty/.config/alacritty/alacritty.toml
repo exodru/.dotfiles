@@ -1,17 +1,41 @@
 [window]
 padding = { x = 12, y = 12 }
-opacity = 0.9
+opacity = 1.0
 dimensions = { columns = 140, lines = 40 }
 
 [colors.primary]
-background = "#14161B"
-foreground = "#E1E2E7"
+background = "#0E0E0F"
+foreground = "#E4E4E7" # Soft off-white instead of neon green (or "#D1B897" for warm naysayer)
+
+[colors.cursor]
+cursor = "#E4E4E7"
+text = "#0E0E0F"
+
+[colors.normal]
+black   = "#0E0E0F"
+red     = "#E05A5A"
+green   = "#8CDE94" # Muted sage green instead of #33FF66
+yellow  = "#D4C275"
+blue    = "#7AA2C4"
+magenta = "#A88FB0"
+cyan    = "#57BFA0"
+white   = "#D4D4D8"
+
+[colors.bright]
+black   = "#52525B"
+red     = "#FF6B7E"
+green   = "#A3E6AC"
+yellow  = "#E8DA96"
+blue    = "#98BCD9"
+magenta = "#C5A8CF"
+cyan    = "#7AD0C6"
+white   = "#FFFFFF"
 
 [font]
 size = 12.0
 
 [font.normal]
-family = "JetBrainsMono  Nerd Font"
+family = "JetBrainsMono Nerd Font"
 style = "Regular"
 
 [font.bold]
@@ -51,4 +75,3 @@ key = "Right" # right arrow
 # key = "L" # L-key
 mods = "Control"
 chars = "\u001bf" # Jump word right
-

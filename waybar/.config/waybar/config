@@ -65,10 +65,13 @@
     },
 
     "pulseaudio": {
-        "format": "  {volume}%",
-        "format-bluetooth": "   {volume}%",
-        "format-muted": "  Muted",
+        "format": "  {volume}%  {format_source}",
+        "format-bluetooth": "   {volume}%  {format_source}",
+        "format-muted": "  Muted  {format_source}",
+        "format-source": "",
+        "format-source-muted": "",
         "on-click": "pavucontrol",
+        "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle",
         "scroll-step": 5
     },
 

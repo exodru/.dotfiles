@@ -137,7 +137,7 @@
   "theme": {
     "mode": "dark",
     "light": "JetBrains Light",
-    "dark": "JetBrains Dark",
+    "dark": "Xcode Midnight",
   },
   "colorize_brackets": true,
   "show_completions_on_input": true,

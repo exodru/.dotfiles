@@ -16,6 +16,7 @@
     frame_width = 2
     corner_radius = 0
     separator_height = 2
+    separator_color = "#27272A"
     
     # Behavior
     sort = yes
@@ -26,19 +27,19 @@
     show_indicators = yes
 
 [urgency_low]
-    background = "#101112"
-    foreground = "#707077"
-    frame_color = "#434c5e"
+    background = "#0E0E0F"
+    foreground = "#71717A"
+    frame_color = "#27272A"
     timeout = 3
 
 [urgency_normal]
-    background = "#101112"
-    foreground = "#eceff4"
-    frame_color = "#5e81ac"
+    background = "#0E0E0F"
+    foreground = "#E4E4E7"
+    frame_color = "#A1A1AA"
     timeout = 5
 
 [urgency_critical]
-    background = "#101112"
-    foreground = "#eceff4"
-    frame_color = "#bf616a"
+    background = "#0E0E0F"
+    foreground = "#E4E4E7"
+    frame_color = "#FF3366"
     timeout = 0

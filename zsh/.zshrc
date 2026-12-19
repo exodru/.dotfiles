@@ -107,3 +107,10 @@ if [ -f ~/.zsh/fast-syntax-highlighting/fast-syntax-highlighting.plugin.zsh ]; t
     source ~/.zsh/fast-syntax-highlighting/fast-syntax-highlighting.plugin.zsh 2>/dev/null
 fi
 
+
+# opencode
+export PATH=/home/dru/.opencode/bin:$PATH
+
+
+# Added by Antigravity CLI installer
+export PATH="/home/dru/.local/bin:$PATH"
